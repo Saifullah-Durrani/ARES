@@ -1,0 +1,155 @@
+/* frontend/styles/globals.css */
+
+/* Google fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap');
+
+:root{
+  --bg:#071219;
+  --panel:#061118;
+  --muted:#6fd9c4c7;
+  --accent:#00f5a0; /* teal */
+  --accent-2:#ff2040; /* neon red */
+  --card-border: rgba(0,245,160,0.06);
+  --glass: rgba(255,255,255,0.02);
+  --text: #bfeee0;
+}
+
+/* Basic reset */
+*{box-sizing:border-box}
+html,body,#__next{height:100%}
+body{
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #041019 0%, #071219 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Layout */
+.app-root{display:flex;height:100vh;gap:18px}
+.sidebar{
+  width:220px;
+  background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.18));
+  border-right:1px solid rgba(255,255,255,0.02);
+  padding:20px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.brand{margin-bottom:10px}
+.brand-icon{font-weight:900;color:var(--accent);font-family:"Orbitron",sans-serif;font-size:20px}
+.brand-sub{font-size:12px;color:var(--muted);margin-top:6px}
+.side-nav{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.nav-btn{background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--muted);padding:10px;border-radius:8px;text-align:left}
+.nav-btn.active{background:linear-gradient(90deg, rgba(0,245,160,0.06), rgba(255,32,64,0.03));color:var(--text);border-color:rgba(0,245,160,0.14)}
+.sidebar-bottom{font-size:13px;color:var(--muted)}
+
+/* Main area */
+.main-area{flex:1;display:flex;flex-direction:column}
+.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid rgba(255,255,255,0.02)}
+.page-title{font-family:"Orbitron",sans-serif;font-size:20px;color:var(--accent)}
+.content{padding:22px}
+
+/* Cards */
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.015));padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+.card.small{padding:12px;font-size:13px}
+
+/* Section title */
+.section-title{font-family:"Orbitron",sans-serif;color:var(--accent);font-size:14px;margin:0 0 10px 0}
+
+/* CCTV grid */
+.cctv-grid{display:grid;grid-template-columns:repeat(2, 1fr);gap:14px}
+.camera-tile{height:300px;background:linear-gradient(180deg,#02141a 0%, #041a20 100%);border-radius:10px;padding:12px;border:1px solid rgba(0,245,160,0.03);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.camera-inner{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+.camera-center{text-align:center;color:rgba(255,255,255,0.06)}
+.camera-dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px rgba(0,245,160,0.35);margin:0 auto 8px}
+.camera-label{font-size:14px;color:rgba(255,255,255,0.06)}
+.camera-footer{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
+.tile-alert{border:2px solid rgba(255,32,64,0.9);box-shadow:0 0 28px rgba(255,32,64,0.08)}
+
+/* alert banner */
+.alert-banner{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,32,64,0.06), rgba(255,32,64,0.02));border:1px solid rgba(255,32,64,0.12);margin-bottom:14px}
+.alert-left{display:flex;gap:10px;align-items:center}
+.alert-dot{width:12px;height:12px;background:var(--accent-2);border-radius:50%;box-shadow:0 0 14px rgba(255,32,64,0.4)}
+.alert-title{font-weight:700}
+.alert-actions{display:flex;gap:8px}
+.btn-red{background:var(--accent-2);color:white;padding:10px 12px;border-radius:8px;border:none;cursor:pointer}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:10px 12px;border-radius:8px}
+
+/* upload / results */
+.upload-label{font-size:12px;color:var(--muted);margin-bottom:6px}
+.muted{color:var(--muted);font-size:13px}
+.error-box{background:rgba(255,0,0,0.06);padding:8px;border-radius:6px;color:#ffb3b3;margin-top:8px}
+.result-box{background:linear-gradient(180deg, rgba(0,0,0,0.28), rgba(255,255,255,0.01));padding:12px;border-radius:8px;margin-top:8px;border:1px solid rgba(255,255,255,0.02)}
+.result-top{display:flex;justify-content:space-between;align-items:center}
+.result-label{font-size:13px;color:var(--muted)}
+.result-percent{font-family:"Orbitron",sans-serif;font-size:44px;color:var(--accent);text-shadow:0 4px 18px rgba(0,245,160,0.12)}
+
+/* progress */
+.progress-wrap{position:relative;height:36px;border-radius:8px;overflow:hidden;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.02)}
+.progress-bg{position:absolute;left:0;right:0;top:0;bottom:0}
+.progress-fill{height:100%;background:linear-gradient(90deg, var(--accent), rgba(255,32,64,0.9));transition:width 300ms ease}
+.progress-text{position:absolute;right:10px;top:6px;font-weight:700;color:rgba(0,0,0,0.7);background:rgba(255,255,255,0.06);padding:4px 8px;border-radius:6px;mix-blend-mode:screen;font-size:13px}
+
+/* results small */
+.stat-row{display:flex;justify-content:space-between;gap:8px}
+.big-number{font-family:"Orbitron",sans-serif;font-size:20px;color:var(--accent)}
+
+/* --- FIXED TILE STYLES FOR NEW REACT STRUCTURE --- */
+
+.cctv-tile {
+  height: 300px;
+  background: linear-gradient(180deg,#02141a 0%, #041a20 100%);
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid rgba(0,245,160,0.03);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tile-inner {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tile-center {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Upload button center */
+.upload-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.upload-btn {
+  background: var(--accent);
+  color: black;
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.upload-btn:hover {
+  background: #00ffbf;
+}
+
+/* Footer under tile */
+.tile-footer {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
